@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 电力组合策略分析概览</title>
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2c5282;
+            --accent-teal: #4fd1c5;
+            --bg-gray: #f7fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .section-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--bg-gray);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-number {
+            background: var(--primary-blue);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 18px;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent-teal);
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .ticker {
+            display: inline-block;
+            background: #edf2f7;
+            color: #2b6cb0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .source-link {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+            color: var(--secondary-blue);
+        }
+
+        .footer-cta {
+            background: #ebf8ff;
+            border: 2px dashed #90cdf4;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-cta p {
+            font-weight: 600;
+            color: var(--secondary-blue);
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AI 电力组合策略框架</h1>
+        <p>资产分析与组合逻辑深度拆解</p>
+    </header>
+
+    <!-- Section 1 -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-number">1</div>
+            <div class="section-title">个股逻辑深度问询 (Per-ticker Questions)</div>
+        </div>
+        <ul>
+            <li>
+                <span class="question-text">帮我分析这几个标的的基本面和长期逻辑：<span class="ticker">GRT-UN.TO</span>、<span class="ticker">BIP-UN.TO</span>、<span class="ticker">BEP-UN.TO</span>、<span class="ticker">CU.TO</span>、<span class="ticker">H.TO</span>、<span class="ticker">FTS.TO</span>。</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">这些票当前估值大概在什么水平（相对历史/同业）：<span class="ticker">FTS.TO</span>、<span class="ticker">H.TO</span>、<span class="ticker">BEP-UN.TO</span>？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">Brookfield 这两只（<span class="ticker">BIP-UN.TO</span>、<span class="ticker">BEP-UN.TO</span>）在 AI、数据中心、电网升级里的间接受益路径能不能帮我拆一下？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-number">2</div>
+            <div class="section-title">组合结构与因子暴露</div>
+        </div>
+        <ul>
+            <li>
+                <span class="question-text">按行业/因子帮我拆一下 <strong>AI电力</strong> 组合的暴露（公用事业、基建、REIT、Brookfield 复杂结构）以及它对利率和通胀的敏感度。</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">如果把 AI电力 看成 “电力+基建+高分红” 子组合，和我加美20年核心股息成长 / CashDog 里的公用事业、管道 REIT 有多少重叠和相关性？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">帮我估一估这个组合相对 S&P 500 的 Beta、预期波动和防御属性（大致用行业和历史波动 proxy 就好）。</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-number">3</div>
+            <div class="section-title">收益率与风险回报</div>
+        </div>
+        <ul>
+            <li>
+                <span class="question-text">在当前价位下，这篮子里各票的大致股息率区间是多少？整体组合预期股息率能有多少？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">如果利率未来 2–3 年从 4% 往下走到 2–3%，这个组合相对大盘、相对加拿大金融股的表现大致会怎样？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-number">4</div>
+            <div class="section-title">组合优化与调仓思路</div>
+        </div>
+        <ul>
+            <li>
+                <span class="question-text">基于我其他组合（美加金融、加美核心股息、CashDog、Thinking 里的科技/医药/能源），AI电力 这个篮子的定位应该是怎样的？需要增配哪几只、删减哪几只？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text">如果目标是 “AI 时代的稳健基础设施现金流”，现有 8 只里你会怎么排序核心/卫星权重？有没有建议增补的标的（比如更多 regulated utility 或数据中心 REIT）？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-number">5</div>
+            <div class="section-title">新闻与事件驱动</div>
+        </div>
+        <ul>
+            <li>
+                <span class="question-text">结合页面里的 Portfolio News，帮我总结最近一周围绕 <span class="ticker">BIP</span>、<span class="ticker">BEP</span>、<span class="ticker">FTS</span>、<span class="ticker">H</span> 的关键新闻/评级变化，以及它们对中长期逻辑的影响。</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+            <li>
+                <span class="question-text"><span class="ticker">FTS</span> 最近被多家券商上调评级，结合这里列的几篇研报标题，你能帮我提炼出市场共识的关键假设和主要风险吗？</span>
+                <a href="https://finance.yahoo.com/portfolio/p_15/view/v1" class="source-link">参考数据：finance.yahoo</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer-cta">
+        <p>💡 提示：如果您提供“AI电力”组的大致资金规模和占总资产百分比，我可以为您提供更精准的调仓框架建议。</p>
+    </div>
+</div>
+
+</body>
+</html>
